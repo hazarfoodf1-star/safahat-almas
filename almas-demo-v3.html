@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almas Perfumes | عطور الماس — الدوحة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Tajawal:wght@300;400;500;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --g:#C9A84C;--gl:#E8D5A3;--gd:#8B6914;--gs:#F5E9C8;
+  --bk:#06060A;--d1:#0E0E14;--d2:#161620;--d3:#1E1E2A;
+  --cr:#F0EBE0;--mt:#7A7A8A;--wh:#FFFFFF;
+}
+body{background:var(--bk);color:var(--cr);font-family:'Tajawal',sans-serif;overflow-x:hidden;cursor:none}
+body.en{font-family:'Cormorant Garamond',serif;direction:ltr}
+
+/* CUSTOM CURSOR */
+.cursor{position:fixed;width:8px;height:8px;background:var(--g);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:transform .1s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,168,76,.4);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:all .15s ease}
+.cursor-ring.expand{width:52px;height:52px;border-color:rgba(201,168,76,.7)}
+
+/* GRAIN */
+.grain{position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.35}
+.grain canvas{width:100%;height:100%}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--bk)}
+::-webkit-scrollbar-thumb{background:var(--g)}
+
+/* WHATSAPP */
+.wa{position:fixed;bottom:32px;left:32px;z-index:900;width:60px;height:60px;background:#128C7E;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 0 0 0 rgba(18,140,126,.5);animation:waring 2s infinite}
+.wa svg{width:30px;height:30px;fill:white}
+.wa:hover{transform:scale(1.08)}
+@keyframes waring{0%{box-shadow:0 0 0 0 rgba(18,140,126,.5)}70%{box-shadow:0 0 0 16px rgba(18,140,126,0)}100%{box-shadow:0 0 0 0 rgba(18,140,126,0)}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:800;height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 60px;background:linear-gradient(to bottom,rgba(6,6,10,.98),rgba(6,6,10,0));backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.04)}
+.nav-brand{display:flex;flex-direction:column;align-items:flex-end}
+body.en .nav-brand{align-items:flex-start}
+.nav-brand-en{font-family:'Cinzel',serif;font-size:1.4rem;letter-spacing:.5em;color:var(--g);line-height:1}
+.nav-brand-ar{font-size:.7rem;color:var(--gl);opacity:.6;letter-spacing:.06em;margin-top:3px;font-family:'Tajawal',sans-serif}
+.nav-links{display:flex;gap:40px;list-style:none;align-items:center}
+.nav-links a{font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.18em;color:rgba(240,235,224,.6);text-decoration:none;text-transform:uppercase;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--g);transform:scaleX(0);transition:transform .3s}
+.nav-links a:hover{color:var(--g)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-right{display:flex;align-items:center;gap:20px}
+.lang-btn{background:transparent;border:1px solid rgba(201,168,76,.35);color:var(--g);padding:8px 18px;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.2em;cursor:pointer;transition:all .25s}
+.lang-btn:hover{background:var(--g);color:var(--bk)}
+
+/* HERO — PURE CSS CINEMATIC */
+.hero{height:100vh;min-height:700px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+
+/* Animated gradient background — cinematic, no images needed */
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(139,105,20,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 30%, rgba(201,168,76,.08) 0%, transparent 55%),
+    radial-gradient(ellipse 100% 100% at 50% 100%, rgba(14,14,20,.8) 0%, transparent 50%),
+    linear-gradient(160deg,#06060A 0%,#100D06 35%,#0A0808 65%,#06060A 100%);
+  animation:bgshift 12s ease-in-out infinite alternate;
+}
+@keyframes bgshift{
+  0%{filter:hue-rotate(0deg) brightness(1)}
+  50%{filter:hue-rotate(5deg) brightness(1.05)}
+  100%{filter:hue-rotate(-5deg) brightness(.95)}
+}
+
+/* Floating orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbfloat var(--t,20s) ease-in-out infinite alternate;opacity:.12}
+.orb1{width:500px;height:500px;background:radial-gradient(circle,#C9A84C,transparent);top:-100px;right:-100px;--t:18s}
+.orb2{width:400px;height:400px;background:radial-gradient(circle,#8B6914,transparent);bottom:-80px;left:-80px;--t:22s;animation-delay:-8s}
+.orb3{width:300px;height:300px;background:radial-gradient(circle,#E8D5A3,transparent);top:40%;right:30%;--t:15s;animation-delay:-5s;opacity:.06}
+@keyframes orbfloat{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-30px) scale(1.1)}}
+
+/* Geometric decorative lines */
+.hero-lines{position:absolute;inset:0;z-index:1;overflow:hidden}
+.hero-lines svg{width:100%;height:100%;opacity:.06}
+
+/* Particle dots */
+.particles{position:absolute;inset:0;z-index:1}
+.particle{position:absolute;width:2px;height:2px;background:var(--g);border-radius:50%;animation:pfloat var(--pt,8s) ease-in-out infinite;opacity:0}
+@keyframes pfloat{0%{opacity:0;transform:translateY(0)}20%{opacity:.6}80%{opacity:.3}100%{opacity:0;transform:translateY(-120px)}}
+
+.hero-content{position:relative;z-index:10;text-align:center;padding:0 30px;max-width:900px}
+.hero-tag{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.7em;color:var(--g);text-transform:uppercase;margin-bottom:24px;opacity:0;animation:slideup .8s .5s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,10vw,9rem);font-weight:300;line-height:.88;color:var(--wh);letter-spacing:-.01em;opacity:0;animation:slideup .9s .7s forwards}
+.hero-title span{display:block;font-style:italic;color:var(--g);font-size:.45em;letter-spacing:.08em;margin-top:10px;font-family:'Tajawal',sans-serif;font-style:normal}
+body.en .hero-title span{font-family:'Cormorant Garamond',serif;font-style:italic}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:16px;margin:32px 0;opacity:0;animation:slideup .8s .9s forwards}
+.hero-rule::before,.hero-rule::after{content:'';flex:1;max-width:80px;height:1px;background:linear-gradient(to right,transparent,var(--g))}
+body.en .hero-rule::before{background:linear-gradient(to right,var(--g),transparent)}
+body.en .hero-rule::after{background:linear-gradient(to right,transparent,var(--g))}
+.hero-rule-icon{color:var(--g);font-size:.6rem;letter-spacing:.4em;font-family:'Cinzel',serif}
+.hero-sub{font-size:1rem;color:rgba(240,235,224,.55);max-width:420px;margin:0 auto 48px;line-height:2;letter-spacing:.03em;opacity:0;animation:slideup .8s 1.1s forwards}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;animation:slideup .8s 1.3s forwards}
+@keyframes slideup{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.btn-primary{background:var(--g);color:var(--bk);padding:16px 44px;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .3s;display:inline-block;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:rgba(255,255,255,.15);transform:translateX(-100%) skewX(-15deg);transition:transform .4s}
+.btn-primary:hover::before{transform:translateX(150%) skewX(-15deg)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(201,168,76,.35)}
+.btn-ghost{background:transparent;color:var(--g);border:1px solid rgba(201,168,76,.4);padding:16px 44px;font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .3s;display:inline-block}
+.btn-ghost:hover{border-color:var(--g);background:rgba(201,168,76,.06);transform:translateY(-3px)}
+
+/* SCROLL INDICATOR */
+.scroll-ind{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;animation:slideup .8s 1.8s forwards}
+.scroll-ind span{font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.4em;color:rgba(201,168,76,.5);text-transform:uppercase}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--g),transparent);animation:scrollpulse 1.8s ease-in-out infinite}
+@keyframes scrollpulse{0%,100%{opacity:.3;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+/* MARQUEE */
+.marquee-wrap{background:var(--g);padding:12px 0;overflow:hidden}
+.marquee-inner{display:inline-flex;animation:marquee 25s linear infinite}
+.marquee-inner span{color:var(--bk);font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;padding:0 48px;white-space:nowrap}
+.marquee-inner span.dot{padding:0;opacity:.4}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTION BASE */
+.sec{padding:120px 60px}
+.sec-label{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.6em;color:var(--g);text-transform:uppercase;margin-bottom:16px;display:block}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:300;color:var(--cr);line-height:1.1}
+.sec-title em{font-style:italic;color:var(--gl)}
+.sec-rule{display:flex;align-items:center;gap:14px;margin:28px 0}
+.sec-rule::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,.4),transparent);max-width:200px}
+
+/* ABOUT — ASYMMETRIC LAYOUT */
+.about-sec{background:var(--d1);padding:0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;min-height:640px}
+.about-visual{position:relative;overflow:hidden;background:var(--d2)}
+
+/* CSS-only "image" — layered gradients that look like perfume photography */
+.about-art{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 40%, rgba(201,168,76,.15) 0%, transparent 60%),
+    radial-gradient(ellipse 30% 40% at 30% 70%, rgba(139,105,20,.1) 0%, transparent 50%),
+    linear-gradient(160deg,#0A0806 0%,#1A1408 40%,#0E0B06 70%,#060406 100%);
+}
+
+/* Bottle silhouette — pure SVG/CSS */
+.bottle-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.bottle-svg{width:200px;filter:drop-shadow(0 20px 60px rgba(201,168,76,.25)) drop-shadow(0 0 100px rgba(201,168,76,.1));animation:bottlefloat 5s ease-in-out infinite}
+@keyframes bottlefloat{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-14px) rotate(.5deg)}}
+
+/* Decorative corner lines */
+.corner{position:absolute;width:40px;height:40px;border-color:rgba(201,168,76,.3);border-style:solid}
+.corner.tl{top:20px;right:20px;border-width:1px 1px 0 0}
+body:not(.en) .corner.tl{right:auto;left:20px;border-width:1px 0 0 1px}
+.corner.br{bottom:20px;left:20px;border-width:0 0 1px 1px}
+body:not(.en) .corner.br{left:auto;right:20px;border-width:0 1px 1px 0}
+
+.about-text{padding:80px 70px;display:flex;flex-direction:column;justify-content:center;background:var(--d1)}
+.about-text p{color:var(--mt);line-height:2.1;font-size:.95rem;margin-bottom:18px}
+.about-quote{border-right:2px solid var(--g);padding-right:24px;margin:28px 0;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-style:italic;color:var(--gl);line-height:1.8}
+body.en .about-quote{border-right:none;border-left:2px solid var(--g);padding-right:0;padding-left:24px}
+
+/* INGREDIENTS STRIP */
+.ing-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.08)}
+.ing-item{background:var(--d2);padding:56px 40px;text-align:center;position:relative;overflow:hidden;transition:background .4s}
+.ing-item::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--g);transform:scaleX(0);transition:transform .4s}
+.ing-item:hover{background:#0E0E18}
+.ing-item:hover::before{transform:scaleX(1)}
+.ing-icon-wrap{width:64px;height:64px;margin:0 auto 20px;position:relative}
+.ing-icon-wrap svg{width:100%;height:100%}
+.ing-name{font-family:'Cinzel',serif;font-size:.85rem;letter-spacing:.2em;color:var(--cr);margin-bottom:6px;text-transform:uppercase}
+.ing-name-ar{font-family:'Tajawal',sans-serif;font-size:.8rem;color:var(--gl);opacity:.6;display:block;margin-bottom:10px}
+.ing-desc{font-size:.78rem;color:var(--mt);line-height:1.8}
+
+/* PRODUCTS */
+.prod-sec{background:var(--bk);padding:120px 60px}
+.prod-header{text-align:center;margin-bottom:70px}
+.prod-header .sec-rule{justify-content:center}
+.prod-header .sec-rule::before{content:'';flex:1;height:1px;background:linear-gradient(to left,rgba(201,168,76,.4),transparent);max-width:200px}
+.prod-header .sec-rule::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,.4),transparent);max-width:200px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.06);max-width:1280px;margin:0 auto}
+.prod-card{background:var(--d1);position:relative;overflow:hidden;transition:background .4s;cursor:pointer}
+.prod-card::after{content:'';position:absolute;inset:0;border:1px solid rgba(201,168,76,0);transition:border-color .4s}
+.prod-card:hover{background:#0D0D16}
+.prod-card:hover::after{border-color:rgba(201,168,76,.12)}
+
+/* Product visual — CSS art for each product */
+.prod-visual{height:260px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.prod-visual-inner{position:absolute;inset:0}
+.pv-gold{background:linear-gradient(145deg,#0A0806,#1A1306,#0E0A04);border-bottom:1px solid rgba(201,168,76,.08)}
+.pv-zubara{background:linear-gradient(145deg,#060810,#0E1018,#060A10);border-bottom:1px solid rgba(201,168,76,.08)}
+.pv-amiri{background:linear-gradient(145deg,#08060A,#120E14,#080610);border-bottom:1px solid rgba(201,168,76,.08)}
+.pv-lusail{background:linear-gradient(145deg,#060A08,#0E1410,#06080A);border-bottom:1px solid rgba(201,168,76,.08)}
+.pv-ward{background:linear-gradient(145deg,#0A0606,#180E0E,#0A0608);border-bottom:1px solid rgba(201,168,76,.08)}
+.pv-almas{background:linear-gradient(145deg,#060608,#0E0E14,#080810);border-bottom:1px solid rgba(201,168,76,.08)}
+
+.prod-glow{position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(40px);top:50%;left:50%;transform:translate(-50%,-50%);opacity:.2;transition:opacity .4s}
+.pv-gold .prod-glow{background:#C9A84C}
+.pv-zubara .prod-glow{background:#4C7EC9}
+.pv-amiri .prod-glow{background:#9C6DC9}
+.pv-lusail .prod-glow{background:#4CC9A8}
+.pv-ward .prod-glow{background:#C94C6D}
+.pv-almas .prod-glow{background:#C9A84C}
+.prod-card:hover .prod-glow{opacity:.35}
+
+.prod-bottle{position:relative;z-index:2;transition:transform .5s}
+.prod-card:hover .prod-bottle{transform:translateY(-8px) scale(1.04)}
+
+.prod-badge{position:absolute;top:14px;right:14px;z-index:5;background:var(--g);color:var(--bk);font-family:'Cinzel',serif;font-size:.55rem;letter-spacing:.15em;padding:5px 12px;text-transform:uppercase}
+body.en .prod-badge{right:auto;left:14px}
+
+.prod-body{padding:28px 28px 32px}
+.prod-name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:400;color:var(--cr);margin-bottom:2px}
+.prod-name-sub{font-family:'Tajawal',sans-serif;font-size:.75rem;color:var(--gl);opacity:.65;display:block;margin-bottom:14px}
+.prod-notes{font-size:.74rem;color:var(--mt);line-height:1.9;margin-bottom:16px;letter-spacing:.02em}
+.prod-price{font-family:'Cinzel',serif;font-size:1rem;color:var(--g);letter-spacing:.12em;margin-bottom:20px}
+.prod-cta{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(201,168,76,.25);color:var(--g);padding:9px 22px;font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .3s;cursor:pointer;background:transparent}
+.prod-cta:hover{background:var(--g);color:var(--bk);border-color:var(--g)}
+.prod-cta svg{width:12px;height:12px;fill:currentColor;transition:transform .3s}
+.prod-cta:hover svg{transform:translateX(3px)}
+body.en .prod-cta:hover svg{transform:translateX(3px)}
+body:not(.en) .prod-cta:hover svg{transform:translateX(-3px) scaleX(-1)}
+
+/* EXPERIENCE */
+.exp-sec{background:var(--d1);padding:120px 60px;position:relative;overflow:hidden}
+.exp-sec::before{content:'';position:absolute;width:800px;height:800px;border:1px solid rgba(201,168,76,.04);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.exp-sec::after{content:'';position:absolute;width:500px;height:500px;border:1px solid rgba(201,168,76,.04);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.exp-inner{max-width:1100px;margin:0 auto;position:relative}
+.exp-header{text-align:center;margin-bottom:80px}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:48px}
+.exp-item{text-align:center;position:relative}
+.exp-item::before{content:attr(data-num);position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;color:rgba(201,168,76,.05);line-height:1;z-index:0}
+.exp-icon{width:56px;height:56px;border:1px solid rgba(201,168,76,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;position:relative;z-index:1;transition:all .4s}
+.exp-item:hover .exp-icon{border-color:var(--g);background:rgba(201,168,76,.08)}
+.exp-icon svg{width:22px;height:22px;fill:none;stroke:var(--g);stroke-width:1.5}
+.exp-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--gl);margin-bottom:5px}
+.exp-title-ar{font-family:'Tajawal',sans-serif;display:block;font-size:.72rem;color:var(--mt);margin-bottom:10px}
+.exp-text{font-size:.78rem;color:var(--mt);line-height:1.9}
+
+/* GIFTS */
+.gifts-sec{background:var(--bk);padding:0}
+.gifts-grid{display:grid;grid-template-columns:1fr 1fr;min-height:580px}
+.gifts-visual{position:relative;overflow:hidden;background:var(--d2);display:flex;align-items:center;justify-content:center}
+.gifts-art{position:absolute;inset:0;background:linear-gradient(135deg,#0A0806,#180F06,#0A0808)}
+.gifts-boxes{position:relative;z-index:2}
+
+.gift-box-svg{filter:drop-shadow(0 20px 50px rgba(201,168,76,.2));animation:giftfloat 4s ease-in-out infinite}
+@keyframes giftfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.gifts-content{padding:80px 70px;display:flex;flex-direction:column;justify-content:center;background:var(--d1)}
+.gifts-content p{color:var(--mt);line-height:2.1;font-size:.93rem;margin-bottom:22px}
+.gift-list{list-style:none;margin-bottom:36px}
+.gift-list li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(201,168,76,.07);font-size:.86rem;color:var(--cr)}
+.gift-list li::before{content:'';width:6px;height:6px;background:var(--g);border-radius:50%;flex-shrink:0}
+.gift-list li span{color:var(--g);font-family:'Cinzel',serif;font-size:.72rem;margin-right:auto}
+body.en .gift-list li span{margin-right:0;margin-left:auto}
+
+/* TESTIMONIALS */
+.testi-sec{background:var(--d2);padding:120px 60px;text-align:center}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:70px auto 0}
+.testi-card{background:var(--d1);padding:40px 32px;border:1px solid rgba(201,168,76,.06);position:relative;text-align:right;transition:border-color .4s}
+body.en .testi-card{text-align:left}
+.testi-card:hover{border-color:rgba(201,168,76,.15)}
+.testi-card::before{content:'\201C';font-family:'Cormorant Garamond',serif;font-size:6rem;color:var(--g);opacity:.08;position:absolute;top:0;left:20px;line-height:1}
+body:not(.en) .testi-card::before{left:auto;right:20px}
+.testi-stars{color:var(--g);font-size:.75rem;letter-spacing:.2em;margin-bottom:18px;display:block}
+.testi-text{color:var(--mt);line-height:2;font-size:.87rem;margin-bottom:22px;font-style:italic}
+.testi-name{font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.2em;color:var(--gl);display:block}
+.testi-loc{font-size:.72rem;color:var(--mt);margin-top:2px;display:block;font-family:'Tajawal',sans-serif}
+
+/* CTA BAND */
+.cta-sec{background:var(--g);padding:90px 60px;text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'ALMAS';position:absolute;font-family:'Cinzel',serif;font-size:18vw;font-weight:700;color:rgba(0,0,0,.06);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;letter-spacing:.3em;white-space:nowrap}
+.cta-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,4rem);font-weight:300;color:var(--bk);margin-bottom:14px;position:relative}
+.cta-sub{color:rgba(6,6,10,.5);font-size:.95rem;margin-bottom:44px;line-height:1.9;position:relative;max-width:500px;margin-left:auto;margin-right:auto}
+.btn-dark{background:var(--bk);color:var(--g);padding:18px 52px;font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all .3s;display:inline-block;position:relative}
+.btn-dark:hover{background:#1a1a20;transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+
+/* FOOTER */
+footer{background:#030306;padding:80px 60px 32px;border-top:1px solid rgba(201,168,76,.06)}
+.foot-grid{display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;gap:60px;max-width:1200px;margin:0 auto 60px}
+.foot-brand-name{font-family:'Cinzel',serif;font-size:1.6rem;color:var(--g);letter-spacing:.5em;margin-bottom:6px}
+.foot-brand-ar{font-family:'Tajawal',sans-serif;font-size:.78rem;color:var(--gl);opacity:.5;display:block;margin-bottom:18px}
+.foot-desc{color:var(--mt);font-size:.78rem;line-height:2;max-width:280px}
+.foot-col h4{font-family:'Cinzel',serif;font-size:.58rem;letter-spacing:.4em;color:var(--g);text-transform:uppercase;margin-bottom:20px}
+.foot-col ul{list-style:none}
+.foot-col ul li{margin-bottom:11px}
+.foot-col ul li a{color:var(--mt);text-decoration:none;font-size:.78rem;transition:color .3s;display:inline-flex;align-items:center;gap:6px}
+.foot-col ul li a:hover{color:var(--g)}
+.foot-bottom{border-top:1px solid rgba(201,168,76,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;flex-wrap:wrap;gap:14px}
+.foot-copy{color:var(--mt);font-size:.68rem;letter-spacing:.08em}
+.foot-social{display:flex;gap:10px}
+.foot-social a{width:36px;height:36px;border:1px solid rgba(201,168,76,.2);display:flex;align-items:center;justify-content:center;color:var(--g);text-decoration:none;transition:all .3s}
+.foot-social a:hover{background:var(--g);color:var(--bk);border-color:var(--g)}
+.foot-social svg{width:14px;height:14px;fill:currentColor}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.sr.visible{opacity:1;transform:translateY(0)}
+.sr-delay-1{transition-delay:.1s}
+.sr-delay-2{transition-delay:.2s}
+.sr-delay-3{transition-delay:.3s}
+.sr-delay-4{transition-delay:.4s}
+
+/* LANG */
+.ar-t,.en-t{display:none}
+.ar-t.show,.en-t.show{display:block}
+.ar-inline,.en-inline{display:none}
+.ar-inline.show,.en-inline.show{display:inline}
+.ar-flex,.en-flex{display:none}
+.ar-flex.show,.en-flex.show{display:flex}
+
+/* MOBILE */
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .sec,.prod-sec,.exp-sec,.testi-sec,.cta-sec{padding:80px 24px}
+  .about-grid,.gifts-grid{grid-template-columns:1fr}
+  .about-visual{min-height:340px}
+  .gifts-visual{min-height:280px}
+  .about-text,.gifts-content{padding:48px 24px}
+  .ing-strip,.prod-grid{grid-template-columns:1fr}
+  .exp-grid{grid-template-columns:1fr 1fr;gap:32px}
+  .testi-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .foot-bottom{flex-direction:column;text-align:center}
+  .cursor,.cursor-ring{display:none}
+  body{cursor:auto}
+  .wa{bottom:20px;left:20px;width:54px;height:54px}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="curRing"></div>
+
+<!-- GRAIN -->
+<div class="grain"><canvas id="grainCanvas"></canvas></div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/97460082223" class="wa" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-brand-en">ALMAS</span>
+    <span class="nav-brand-ar ar-t show">عطور الماس · الدوحة، قطر</span>
+    <span class="nav-brand-ar en-t">Premium Arabian Perfumes · Doha</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#collection"><span class="ar-t show">المجموعة</span><span class="en-t">Collection</span></a></li>
+    <li><a href="#about"><span class="ar-t show">قصتنا</span><span class="en-t">Our Story</span></a></li>
+    <li><a href="#gifts"><span class="ar-t show">الهدايا</span><span class="en-t">Gifts</span></a></li>
+    <li><a href="#contact"><span class="ar-t show">تواصل</span><span class="en-t">Contact</span></a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- Geometric SVG lines -->
+  <div class="hero-lines">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <line x1="0" y1="450" x2="1440" y2="450" stroke="#C9A84C" stroke-width=".5"/>
+      <line x1="720" y1="0" x2="720" y2="900" stroke="#C9A84C" stroke-width=".5"/>
+      <circle cx="720" cy="450" r="300" stroke="#C9A84C" stroke-width=".5" fill="none"/>
+      <circle cx="720" cy="450" r="200" stroke="#C9A84C" stroke-width=".5" fill="none"/>
+      <circle cx="720" cy="450" r="420" stroke="#C9A84C" stroke-width=".3" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-content">
+    <p class="hero-tag ar-t show">عطور قطرية فاخرة — الدوحة</p>
+    <p class="hero-tag en-t">Luxury Qatari Fragrances — Doha, Qatar</p>
+
+    <h1 class="hero-title">
+      ALMAS
+      <span class="ar-t show">الماس — حيث العطر يصنع ذاكرة</span>
+      <span class="en-t" style="font-style:italic">Where Scent Becomes Memory</span>
+    </h1>
+
+    <div class="hero-rule">
+      <span class="hero-rule-icon ar-t show">· عطور · بخور · مسك ·</span>
+      <span class="hero-rule-icon en-t">· OUD · MUSK · BAKHOOR ·</span>
+    </div>
+
+    <p class="hero-sub ar-t show">مستوحاة من إرث قطر العريق — عطور تصنع لحظات لا تُنسى من أجود المكونات الطبيعية. الدوحة، قطر</p>
+    <p class="hero-sub en-t">Inspired by Qatar's rich heritage — fragrances that craft unforgettable moments from the finest natural ingredients</p>
+
+    <div class="hero-btns">
+      <a href="#collection" class="btn-primary ar-t show">اكتشف المجموعة</a>
+      <a href="#collection" class="btn-primary en-t">Explore Collection</a>
+      <a href="https://wa.me/97460082223" class="btn-ghost ar-t show" target="_blank">اطلب الآن</a>
+      <a href="https://wa.me/97460082223" class="btn-ghost en-t" target="_blank">Order Now</a>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <span class="ar-t show">اكتشف</span>
+    <span class="en-t">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>عود</span><span class="dot">✦</span>
+    <span>Oud</span><span class="dot">✦</span>
+    <span>مسك</span><span class="dot">✦</span>
+    <span>Musk</span><span class="dot">✦</span>
+    <span>بخور</span><span class="dot">✦</span>
+    <span>Bakhoor</span><span class="dot">✦</span>
+    <span>زبارة</span><span class="dot">✦</span>
+    <span>Zubara</span><span class="dot">✦</span>
+    <span>الماس</span><span class="dot">✦</span>
+    <span>Almas</span><span class="dot">✦</span>
+    <span>قطر</span><span class="dot">✦</span>
+    <span>Qatar</span><span class="dot">✦</span>
+    <span>عود</span><span class="dot">✦</span>
+    <span>Oud</span><span class="dot">✦</span>
+    <span>مسك</span><span class="dot">✦</span>
+    <span>Musk</span><span class="dot">✦</span>
+    <span>بخور</span><span class="dot">✦</span>
+    <span>Bakhoor</span><span class="dot">✦</span>
+    <span>زبارة</span><span class="dot">✦</span>
+    <span>Zubara</span><span class="dot">✦</span>
+    <span>الماس</span><span class="dot">✦</span>
+    <span>Almas</span><span class="dot">✦</span>
+    <span>قطر</span><span class="dot">✦</span>
+    <span>Qatar</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="about-sec">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-art"></div>
+      <div class="corner tl"></div>
+      <div class="corner br"></div>
+      <div class="bottle-wrap">
+        <!-- Elegant bottle SVG -->
+        <svg class="bottle-svg" width="180" height="320" viewBox="0 0 180 320" fill="none">
+          <!-- Cap -->
+          <rect x="72" y="8" width="36" height="28" rx="6" fill="#C9A84C" opacity=".9"/>
+          <rect x="80" y="4" width="20" height="10" rx="4" fill="#E8D5A3"/>
+          <rect x="84" y="0" width="12" height="7" rx="3" fill="#C9A84C"/>
+          <!-- Neck -->
+          <rect x="76" y="36" width="28" height="20" rx="3" fill="#C9A84C" opacity=".7"/>
+          <!-- Body -->
+          <path d="M50 56 Q46 80 36 110 L28 270 Q28 290 50 290 L130 290 Q152 290 152 270 L144 110 Q134 80 130 56 Z" fill="url(#bodyGrad)" stroke="#C9A84C" stroke-width="1" opacity=".95"/>
+          <!-- Glass shine -->
+          <path d="M55 90 Q58 200 56 270" stroke="rgba(255,255,255,.06)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M68 80 Q70 180 68 268" stroke="rgba(255,255,255,.04)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Label area -->
+          <rect x="42" y="140" width="96" height="100" rx="2" fill="rgba(201,168,76,.08)" stroke="rgba(201,168,76,.2)" stroke-width=".5"/>
+          <!-- Label text -->
+          <text x="90" y="178" text-anchor="middle" font-family="serif" font-size="13" fill="#C9A84C" opacity=".9" letter-spacing="3">ALMAS</text>
+          <text x="90" y="198" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#C9A84C" opacity=".6" letter-spacing="1">الماس</text>
+          <line x1="52" y1="208" x2="128" y2="208" stroke="#C9A84C" stroke-width=".5" opacity=".3"/>
+          <text x="90" y="222" text-anchor="middle" font-family="serif" font-size="7" fill="#C9A84C" opacity=".5" letter-spacing="2">DOHA · QATAR</text>
+          <!-- Bottom reflection -->
+          <ellipse cx="90" cy="290" rx="62" ry="8" fill="rgba(201,168,76,.08)"/>
+          <defs>
+            <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#C9A84C" stop-opacity=".18"/>
+              <stop offset="30%" stop-color="#0E0A06" stop-opacity=".95"/>
+              <stop offset="70%" stop-color="#0E0A06" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#C9A84C" stop-opacity=".22"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+    <div class="about-text sr">
+      <span class="sec-label ar-t show">قصتنا</span>
+      <span class="sec-label en-t">Our Story</span>
+      <h2 class="sec-title">
+        <span class="ar-t show">وُلدنا في قلب قطر<br><em>إرث من الأصالة والرقي</em></span>
+        <span class="en-t">Born in the Heart of Qatar<br><em>A Legacy of Authenticity</em></span>
+      </h2>
+      <div class="sec-rule"></div>
+      <blockquote class="about-quote ar-t show">"العطر فن يجعل الذاكرة تتكلم"</blockquote>
+      <blockquote class="about-quote en-t">"Perfume is the art that makes memory speak"</blockquote>
+      <p class="ar-t show">وُلدت Almas من شغف حقيقي بالمكونات النادرة والتقاليد المصفاة. كل عطر مستوحى من لحظات عزيزة — تجمعات العائلة بعبق العود، وليالي الأفراح، وروح الاكتشاف.</p>
+      <p class="en-t">Almas was born from a genuine passion for rare ingredients and refined traditions. Every fragrance is inspired by cherished moments — family gatherings filled with oud, festive nights, and the spirit of discovery.</p>
+      <p class="ar-t show">نجمع بين الحرفية الحديثة والفن التقليدي. كل إبداع مطور بعناية — من اختيار المكونات إلى التغليف الأنيق — لضمان رحلة فاخرة مع كل استخدام. الشارع 160، شارع السدر، الدوحة.</p>
+      <p class="en-t">We unite modern craftsmanship with traditional artistry. Every creation is meticulously developed — from sourcing ingredients to elegant packaging. Al Sidr St, Street 160, Doha, Qatar.</p>
+      <a href="https://wa.me/97460082223" class="btn-ghost ar-t show" target="_blank" style="margin-top:14px;display:inline-block">تواصل معنا</a>
+      <a href="https://wa.me/97460082223" class="btn-ghost en-t" target="_blank" style="margin-top:14px;display:inline-block">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<!-- INGREDIENTS STRIP -->
+<div class="ing-strip">
+  <div class="ing-item sr sr-delay-1">
+    <div class="ing-icon-wrap">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="28" stroke="#C9A84C" stroke-width="1" opacity=".3"/>
+        <path d="M32 12 C32 12 20 24 20 34 C20 40.627 25.373 46 32 46 C38.627 46 44 40.627 44 34 C44 24 32 12 32 12Z" stroke="#C9A84C" stroke-width="1.5" fill="rgba(201,168,76,.06)"/>
+        <line x1="32" y1="12" x2="32" y2="46" stroke="#C9A84C" stroke-width=".5" opacity=".4"/>
+      </svg>
+    </div>
+    <span class="ing-name ar-t show">العود الكمبودي</span>
+    <span class="ing-name en-t">Cambodian Oud</span>
+    <span class="ing-name-ar ar-t show">أجود أنواع العود في العالم</span>
+    <span class="ing-name-ar en-t">The world's finest oud variety</span>
+    <p class="ing-desc ar-t show">مستخرج من أقدم أشجار العود في كمبوديا — عمق لا يوصف وثبات أسطوري</p>
+    <p class="ing-desc en-t">Extracted from ancient Cambodian oud trees — unparalleled depth and legendary longevity</p>
+  </div>
+  <div class="ing-item sr sr-delay-2">
+    <div class="ing-icon-wrap">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="28" stroke="#C9A84C" stroke-width="1" opacity=".3"/>
+        <path d="M32 20 C35 20 40 26 40 32 C40 38 35 44 32 44 C29 44 24 38 24 32 C24 26 29 20 32 20Z" stroke="#C9A84C" stroke-width="1.5" fill="rgba(201,168,76,.06)"/>
+        <path d="M20 32 C26 29 38 29 44 32" stroke="#C9A84C" stroke-width=".5" opacity=".4"/>
+        <circle cx="32" cy="32" r="3" fill="#C9A84C" opacity=".4"/>
+      </svg>
+    </div>
+    <span class="ing-name ar-t show">ورد الطائف</span>
+    <span class="ing-name en-t">Taif Rose</span>
+    <span class="ing-name-ar ar-t show">ملكة الأزهار العربية</span>
+    <span class="ing-name-ar en-t">Queen of Arabian flowers</span>
+    <p class="ing-desc ar-t show">مقطر يدوياً في الطائف — أغلى زيت عطري في العالم وأكثره أصالة</p>
+    <p class="ing-desc en-t">Hand-distilled in Taif — the world's most precious and authentic floral oil</p>
+  </div>
+  <div class="ing-item sr sr-delay-3">
+    <div class="ing-icon-wrap">
+      <svg viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="28" stroke="#C9A84C" stroke-width="1" opacity=".3"/>
+        <path d="M22 44 L32 16 L42 44" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+        <path d="M26 36 L38 36" stroke="#C9A84C" stroke-width="1"/>
+        <line x1="32" y1="16" x2="32" y2="44" stroke="#C9A84C" stroke-width=".5" opacity=".3"/>
+      </svg>
+    </div>
+    <span class="ing-name ar-t show">المسك الأبيض</span>
+    <span class="ing-name en-t">White Musk</span>
+    <span class="ing-name-ar ar-t show">الحرير الخالص</span>
+    <span class="ing-name-ar en-t">Pure silk on the skin</span>
+    <p class="ing-desc ar-t show">مسك أبيض من أعلى درجات النقاء — ناعم كالحرير يثبت العطر ساعات طويلة</p>
+    <p class="ing-desc en-t">Highest purity white musk — silky smooth, anchors the fragrance for hours</p>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection" class="prod-sec">
+  <div class="prod-header sr">
+    <span class="sec-label ar-t show">مجموعتنا</span>
+    <span class="sec-label en-t">The Collection</span>
+    <h2 class="sec-title">
+      <span class="ar-t show">روائح تحكي قصة<br><em>منتجات Almas الأصيلة</em></span>
+      <span class="en-t">Fragrances That Tell a Story<br><em>Almas Authentic Products</em></span>
+    </h2>
+    <div class="sec-rule" style="justify-content:center">
+      <div style="flex:1;height:1px;background:linear-gradient(to left,rgba(201,168,76,.4),transparent);max-width:200px"></div>
+      <div style="flex:1;height:1px;background:linear-gradient(to right,rgba(201,168,76,.4),transparent);max-width:200px"></div>
+    </div>
+  </div>
+
+  <div class="prod-grid">
+
+    <!-- GOLD -->
+    <div class="prod-card sr sr-delay-1">
+      <div class="prod-visual pv-gold">
+        <div class="prod-visual-inner"></div>
+        <div class="prod-glow"></div>
+        <svg class="prod-bottle" width="80" height="150" viewBox="0 0 80 150" fill="none">
+          <rect x="32" y="4" width="16" height="12" rx="3" fill="#C9A84C" opacity=".8"/>
+          <rect x="35" y="2" width="10" height="5" rx="2" fill="#E8D5A3"/>
+          <path d="M20 16 Q18 30 12 46 L8 128 Q8 138 20 138 L60 138 Q72 138 72 128 L68 46 Q62 30 60 16 Z" fill="url(#g1)" stroke="#C9A84C" stroke-width=".8"/>
+          <rect x="18" y="62" width="44" height="50" rx="1" fill="rgba(201,168,76,.06)" stroke="rgba(201,168,76,.2)" stroke-width=".4"/>
+          <text x="40" y="83" text-anchor="middle" font-family="serif" font-size="6" fill="#C9A84C" opacity=".8" letter-spacing="2">GOLD</text>
+          <text x="40" y="95" text-anchor="middle" font-family="serif" font-size="4" fill="#C9A84C" opacity=".5" letter-spacing="1">ALMAS · DOHA</text>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C9A84C" stop-opacity=".2"/><stop offset="50%" stop-color="#0A0806" stop-opacity=".95"/><stop offset="100%" stop-color="#C9A84C" stop-opacity=".2"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="prod-badge ar-t show">الأكثر مبيعاً</div>
+      <div class="prod-badge en-t">Best Seller</div>
+      <div class="prod-body">
+        <h3 class="prod-name">Gold</h3>
+        <span class="prod-name-sub ar-t show">ذهب — للجنسين · 100ml EDP</span>
+        <span class="prod-name-sub en-t">Gold — Unisex · 100ml Eau de Parfum</span>
+        <p class="prod-notes ar-t show">تعبير متألق عن الفخامة العصرية — يمزج الرقي الجريء بالأناقة الخالدة لمن يفرض حضوره</p>
+        <p class="prod-notes en-t">A radiant expression of modern luxury — bold sophistication with timeless elegance for those who command presence</p>
+        <p class="prod-price">320 QAR</p>
+        <a href="https://wa.me/97460082223?text=أريد طلب Gold EDP" class="prod-cta ar-t show" target="_blank">
+          اطلب الآن
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </a>
+        <a href="https://wa.me/97460082223?text=I want to order Gold EDP" class="prod-cta en-t" target="_blank">
+          Order Now
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ZUBARA -->
+    <div class="prod-card sr sr-delay-2">
+      <div class="prod-visual pv-zubara">
+        <div class="prod-visual-inner"></div>
+        <div class="prod-glow"></div>
+        <svg class="prod-bottle" width="80" height="150" viewBox="0 0 80 150" fill="none">
+          <rect x="32" y="4" width="16" height="12" rx="3" fill="#4C7EC9" opacity=".8"/>
+          <rect x="35" y="2" width="10" height="5" rx="2" fill="#A8C4E8"/>
+          <path d="M20 16 Q18 30 12 46 L8 128 Q8 138 20 138 L60 138 Q72 138 72 128 L68 46 Q62 30 60 16 Z" fill="url(#g2)" stroke="#4C7EC9" stroke-width=".8"/>
+          <rect x="18" y="62" width="44" height="50" rx="1" fill="rgba(76,126,201,.06)" stroke="rgba(76,126,201,.2)" stroke-width=".4"/>
+          <text x="40" y="83" text-anchor="middle" font-family="serif" font-size="5" fill="#A8C4E8" opacity=".8" letter-spacing="1">ZUBARA</text>
+          <text x="40" y="95" text-anchor="middle" font-family="serif" font-size="4" fill="#A8C4E8" opacity=".5" letter-spacing="1">ALMAS · DOHA</text>
+          <defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4C7EC9" stop-opacity=".2"/><stop offset="50%" stop-color="#060810" stop-opacity=".95"/><stop offset="100%" stop-color="#4C7EC9" stop-opacity=".2"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="prod-body">
+        <h3 class="prod-name">Zubara</h3>
+        <span class="prod-name-sub ar-t show">زبارة — إرث قطري · 100ml EDP</span>
+        <span class="prod-name-sub en-t">Zubara — Qatari Heritage · 100ml EDP</span>
+        <p class="prod-notes ar-t show">مستوحى من مشاهد زبارة التاريخية — جريء ومدهش يجسد المغامرة والأناقة والعمق الخالد</p>
+        <p class="prod-notes en-t">Inspired by Zubara's storied landscapes — bold and captivating, embodying adventure, elegance, and timeless depth</p>
+        <p class="prod-price">380 QAR</p>
+        <a href="https://wa.me/97460082223?text=أريد طلب Zubara EDP" class="prod-cta ar-t show" target="_blank">اطلب الآن <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+        <a href="https://wa.me/97460082223?text=I want to order Zubara EDP" class="prod-cta en-t" target="_blank">Order Now <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+      </div>
+    </div>
+
+    <!-- MUSK AL AMIRI -->
+    <div class="prod-card sr sr-delay-3">
+      <div class="prod-visual pv-amiri">
+        <div class="prod-visual-inner"></div>
+        <div class="prod-glow"></div>
+        <svg class="prod-bottle" width="80" height="150" viewBox="0 0 80 150" fill="none">
+          <rect x="32" y="4" width="16" height="12" rx="3" fill="#9C6DC9" opacity=".8"/>
+          <rect x="35" y="2" width="10" height="5" rx="2" fill="#CEB4E8"/>
+          <path d="M20 16 Q18 30 12 46 L8 128 Q8 138 20 138 L60 138 Q72 138 72 128 L68 46 Q62 30 60 16 Z" fill="url(#g3)" stroke="#9C6DC9" stroke-width=".8"/>
+          <rect x="18" y="60" width="44" height="54" rx="1" fill="rgba(156,109,201,.06)" stroke="rgba(156,109,201,.2)" stroke-width=".4"/>
+          <text x="40" y="80" text-anchor="middle" font-family="serif" font-size="4.5" fill="#CEB4E8" opacity=".8" letter-spacing="1">MUSK AL</text>
+          <text x="40" y="91" text-anchor="middle" font-family="serif" font-size="4.5" fill="#CEB4E8" opacity=".8" letter-spacing="1">AMIRI</text>
+          <text x="40" y="103" text-anchor="middle" font-family="serif" font-size="4" fill="#CEB4E8" opacity=".5" letter-spacing="1">ALMAS · DOHA</text>
+          <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9C6DC9" stop-opacity=".2"/><stop offset="50%" stop-color="#08060A" stop-opacity=".95"/><stop offset="100%" stop-color="#9C6DC9" stop-opacity=".2"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="prod-badge ar-t show">الأكثر مبيعاً</div>
+      <div class="prod-badge en-t">Best Seller</div>
+      <div class="prod-body">
+        <h3 class="prod-name">Musk Al Amiri</h3>
+        <span class="prod-name-sub ar-t show">مسك الأميري · 100ml EDP</span>
+        <span class="prod-name-sub en-t">Musk Al Amiri · 100ml EDP</span>
+        <p class="prod-notes ar-t show">عطر ذو طابع نبيل — يمزج ثراء التراث برقي العطور الحديثة. مستوحى من عظمة الملوك والأمراء</p>
+        <p class="prod-notes en-t">A fragrance of noble character — blending the richness of tradition with modern perfumery elegance, inspired by royalty</p>
+        <p class="prod-price">420 QAR</p>
+        <a href="https://wa.me/97460082223?text=أريد طلب Musk Al Amiri" class="prod-cta ar-t show" target="_blank">اطلب الآن <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+        <a href="https://wa.me/97460082223?text=I want to order Musk Al Amiri" class="prod-cta en-t" target="_blank">Order Now <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+      </div>
+    </div>
+
+    <!-- LUSAIL -->
+    <div class="prod-card sr sr-delay-1">
+      <div class="prod-visual pv-lusail">
+        <div class="prod-visual-inner"></div>
+        <div class="prod-glow"></div>
+        <svg class="prod-bottle" width="80" height="150" viewBox="0 0 80 150" fill="none">
+          <rect x="32" y="4" width="16" height="12" rx="3" fill="#4CC9A8" opacity=".8"/>
+          <rect x="35" y="2" width="10" height="5" rx="2" fill="#A8E8D8"/>
+          <path d="M20 16 Q18 30 12 46 L8 128 Q8 138 20 138 L60 138 Q72 138 72 128 L68 46 Q62 30 60 16 Z" fill="url(#g4)" stroke="#4CC9A8" stroke-width=".8"/>
+          <rect x="18" y="62" width="44" height="50" rx="1" fill="rgba(76,201,168,.06)" stroke="rgba(76,201,168,.2)" stroke-width=".4"/>
+          <text x="40" y="83" text-anchor="middle" font-family="serif" font-size="5.5" fill="#A8E8D8" opacity=".8" letter-spacing="1">LUSAIL</text>
+          <text x="40" y="95" text-anchor="middle" font-family="serif" font-size="4" fill="#A8E8D8" opacity=".5" letter-spacing="1">ALMAS · DOHA</text>
+          <defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4CC9A8" stop-opacity=".2"/><stop offset="50%" stop-color="#060A08" stop-opacity=".95"/><stop offset="100%" stop-color="#4CC9A8" stop-opacity=".2"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="prod-body">
+        <h3 class="prod-name">Lusail</h3>
+        <span class="prod-name-sub ar-t show">لوسيل — للجنسين · 100ml EDP</span>
+        <span class="prod-name-sub en-t">Lusail — Unisex Masterpiece · 100ml</span>
+        <p class="prod-notes ar-t show">تحفة للجنسين — يتجاوز الصيحات العابرة ويجسد روح الأناقة المصفاة والجاذبية الخالدة</p>
+        <p class="prod-notes en-t">A unisex masterpiece — transcending trends, capturing the spirit of refined elegance and timeless allure</p>
+        <p class="prod-price">390 QAR</p>
+        <a href="https://wa.me/97460082223?text=أريد طلب Lusail EDP" class="prod-cta ar-t show" target="_blank">اطلب الآن <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+        <a href="https://wa.me/97460082223?text=I want to order Lusail EDP" class="prod-cta en-t" target="_blank">Order Now <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+      </div>
+    </div>
+
+    <!-- WARD -->
+    <div class="prod-card sr sr-delay-2">
+      <div class="prod-visual pv-ward">
+        <div class="prod-visual-inner"></div>
+        <div class="prod-glow"></div>
+        <svg class="prod-bottle" width="80" height="150" viewBox="0 0 80 150" fill="none">
+          <rect x="32" y="4" width="16" height="12" rx="3" fill="#C94C6D" opacity=".8"/>
+          <rect x="35" y="2" width="10" height="5" rx="2" fill="#E8A8B8"/>
+          <path d="M20 16 Q18 30 12 46 L8 128 Q8 138 20 138 L60 138 Q72 138 72 128 L68 46 Q62 30 60 16 Z" fill="url(#g5)" stroke="#C94C6D" stroke-width=".8"/>
+          <rect x="18" y="62" width="44" height="50" rx="1" fill="rgba(201,76,109,.06)" stroke="rgba(201,76,109,.2)" stroke-width=".4"/>
+          <text x="40" y="83" text-anchor="middle" font-family="serif" font-size="6" fill="#E8A8B8" opacity=".8" letter-spacing="2">WARD</text>
+          <text x="40" y="95" text-anchor="middle" font-family="serif" font-size="4" fill="#E8A8B8" opacity=".5" letter-spacing="1">ALMAS · DOHA</text>
+          <defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C94C6D" stop-opacity=".2"/><stop offset="50%" stop-color="#0A0606" stop-opacity=".95"/><stop offset="100%" stop-color="#C94C6D" stop-opacity=".2"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="prod-body">
+        <h3 class="prod-name">Ward</h3>
+        <span class="prod-name-sub ar-t show">وَرْد · 100ml EDP</span>
+        <span class="prod-name-sub en-t">Ward — Rose · 100ml EDP</span>
+        <p class="prod-notes ar-t show">قصيدة في الورد الخالد — يجسد الرومانسية والنقاء وأناقة أجمل زهرة عرفتها البشرية</p>
+        <p class="prod-notes en-t">A graceful ode to the timeless allure of the rose — capturing romance, purity, and the elegance of the world's most iconic flower</p>
+        <p class="prod-price">350 QAR</p>
+        <a href="https://wa.me/97460082223?text=أريد طلب Ward EDP" class="prod-cta ar-t show" target="_blank">اطلب الآن <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+        <a href="https://wa.me/97460082223?text=I want to order Ward EDP" class="prod-cta en-t" target="_blank">Order Now <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+      </div>
+    </div>
+
+    <!-- ALMAS EDP -->
+    <div class="prod-card sr sr-delay-3">
+      <div class="prod-visual pv-almas">
+        <div class="prod-visual-inner"></div>
+        <div class="prod-glow"></div>
+        <svg class="prod-bottle" width="80" height="150" viewBox="0 0 80 150" fill="none">
+          <rect x="32" y="4" width="16" height="12" rx="3" fill="#C9A84C" opacity=".9"/>
+          <rect x="35" y="2" width="10" height="5" rx="2" fill="#E8D5A3"/>
+          <path d="M20 16 Q18 30 12 46 L8 128 Q8 138 20 138 L60 138 Q72 138 72 128 L68 46 Q62 30 60 16 Z" fill="url(#g6)" stroke="#C9A84C" stroke-width="1"/>
+          <rect x="18" y="58" width="44" height="58" rx="1" fill="rgba(201,168,76,.08)" stroke="rgba(201,168,76,.3)" stroke-width=".6"/>
+          <text x="40" y="79" text-anchor="middle" font-family="serif" font-size="5.5" fill="#C9A84C" opacity=".9" letter-spacing="2">ALMAS</text>
+          <text x="40" y="91" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#C9A84C" opacity=".7">الماس</text>
+          <line x1="24" y1="98" x2="56" y2="98" stroke="#C9A84C" stroke-width=".4" opacity=".4"/>
+          <text x="40" y="107" text-anchor="middle" font-family="serif" font-size="4" fill="#C9A84C" opacity=".5" letter-spacing="1">DOHA · QATAR</text>
+          <defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#C9A84C" stop-opacity=".25"/><stop offset="50%" stop-color="#060608" stop-opacity=".95"/><stop offset="100%" stop-color="#C9A84C" stop-opacity=".25"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="prod-badge ar-t show">النسخة الخاصة</div>
+      <div class="prod-badge en-t">Special Edition</div>
+      <div class="prod-body">
+        <h3 class="prod-name">Almas EDP</h3>
+        <span class="prod-name-sub ar-t show">الماس — الأناقة الهادئة · 100ml</span>
+        <span class="prod-name-sub en-t">Almas — Understated Elegance · 100ml</span>
+        <p class="prod-notes ar-t show">يُعرّف الأناقة الهادئة — يأسر روح الفخامة المصفاة. خالد وعصري في آنٍ واحد لعشاق العمق الحقيقي</p>
+        <p class="prod-notes en-t">Defines understated elegance — capturing the soul of refined luxury. Timeless yet modern, crafted for true connoisseurs of depth</p>
+        <p class="prod-price">480 QAR</p>
+        <a href="https://wa.me/97460082223?text=أريد طلب Almas EDP" class="prod-cta ar-t show" target="_blank">اطلب الآن <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+        <a href="https://wa.me/97460082223?text=I want to order Almas EDP" class="prod-cta en-t" target="_blank">Order Now <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp-sec">
+  <div class="exp-inner">
+    <div class="exp-header sr">
+      <span class="sec-label ar-t show">لماذا الماس</span>
+      <span class="sec-label en-t">Why Almas</span>
+      <h2 class="sec-title">
+        <span class="ar-t show">تجربة لا تُنسى</span>
+        <span class="en-t">An Unforgettable Experience</span>
+      </h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-item sr sr-delay-1" data-num="01">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" fill="none" stroke="#C9A84C" stroke-width="1.5"/></svg>
+        </div>
+        <h3 class="exp-title ar-t show">مكونات طبيعية<span class="exp-title-ar">100% Natural</span></h3>
+        <h3 class="exp-title en-t">100% Natural<span class="exp-title-ar">مكونات طبيعية</span></h3>
+        <p class="exp-text ar-t show">أجود المكونات من أفضل مناطق العالم — عود كمبودي، ورد الطائف، مسك أبيض</p>
+        <p class="exp-text en-t">Finest ingredients from the world's best regions — Cambodian oud, Taif rose, white musk</p>
+      </div>
+      <div class="exp-item sr sr-delay-2" data-num="02">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="exp-title ar-t show">توصيل 24 ساعة<span class="exp-title-ar">Express Delivery</span></h3>
+        <h3 class="exp-title en-t">24hr Delivery<span class="exp-title-ar">توصيل سريع</span></h3>
+        <p class="exp-text ar-t show">توصيل لجميع أنحاء قطر خلال 24 ساعة مع تغليف فاخر أسود وذهبي</p>
+        <p class="exp-text en-t">Delivery across all of Qatar within 24 hours with luxury black and gold packaging</p>
+      </div>
+      <div class="exp-item sr sr-delay-3" data-num="03">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="exp-title ar-t show">تراث قطري<span class="exp-title-ar">Qatari Heritage</span></h3>
+        <h3 class="exp-title en-t">Qatari Heritage<span class="exp-title-ar">تراث قطري</span></h3>
+        <p class="exp-text ar-t show">علامة قطرية أصيلة تحمل هوية خليجية فاخرة تفتخر بها</p>
+        <p class="exp-text en-t">Authentic Qatari brand carrying a proud Gulf luxury identity</p>
+      </div>
+      <div class="exp-item sr sr-delay-4" data-num="04">
+        <div class="exp-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3 class="exp-title ar-t show">خدمة شخصية<span class="exp-title-ar">Personal Service</span></h3>
+        <h3 class="exp-title en-t">Personal Service<span class="exp-title-ar">خدمة شخصية</span></h3>
+        <p class="exp-text ar-t show">فريقنا يساعدك تختار العطر المثالي لك ولأحبائك عبر واتساب</p>
+        <p class="exp-text en-t">Our team guides you to the perfect fragrance for you and your loved ones via WhatsApp</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIFTS -->
+<div id="gifts" class="gifts-sec">
+  <div class="gifts-grid">
+    <div class="gifts-visual">
+      <div class="gifts-art"></div>
+      <!-- Gift box SVG -->
+      <div class="gifts-boxes">
+        <svg class="gift-box-svg" width="260" height="240" viewBox="0 0 260 240" fill="none">
+          <!-- Main box -->
+          <rect x="30" y="100" width="200" height="130" rx="3" fill="#0E0A06" stroke="#C9A84C" stroke-width="1"/>
+          <rect x="30" y="100" width="200" height="130" rx="3" fill="url(#boxGrad)"/>
+          <!-- Lid -->
+          <rect x="20" y="78" width="220" height="32" rx="3" fill="#1A1208" stroke="#C9A84C" stroke-width="1"/>
+          <rect x="20" y="78" width="220" height="32" rx="3" fill="url(#lidGrad)"/>
+          <!-- Ribbon vertical -->
+          <rect x="118" y="78" width="24" height="152" fill="rgba(201,168,76,.15)" stroke="#C9A84C" stroke-width=".5"/>
+          <!-- Ribbon horizontal -->
+          <rect x="20" y="88" width="220" height="12" fill="rgba(201,168,76,.12)" stroke="#C9A84C" stroke-width=".5"/>
+          <!-- Bow -->
+          <path d="M130 78 C100 60 80 40 110 35 C125 32 130 50 130 50" stroke="#C9A84C" stroke-width="2" fill="rgba(201,168,76,.1)" stroke-linecap="round"/>
+          <path d="M130 78 C160 60 180 40 150 35 C135 32 130 50 130 50" stroke="#C9A84C" stroke-width="2" fill="rgba(201,168,76,.1)" stroke-linecap="round"/>
+          <circle cx="130" cy="65" r="8" fill="rgba(201,168,76,.2)" stroke="#C9A84C" stroke-width="1"/>
+          <!-- ALMAS text on box -->
+          <text x="130" y="170" text-anchor="middle" font-family="serif" font-size="14" fill="#C9A84C" opacity=".7" letter-spacing="4">ALMAS</text>
+          <text x="130" y="190" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#C9A84C" opacity=".5">الماس · الدوحة</text>
+          <!-- Decorative lines -->
+          <line x1="50" y1="150" x2="80" y2="150" stroke="#C9A84C" stroke-width=".5" opacity=".3"/>
+          <line x1="180" y1="150" x2="210" y2="150" stroke="#C9A84C" stroke-width=".5" opacity=".3"/>
+          <!-- Shadow -->
+          <ellipse cx="130" cy="235" rx="100" ry="8" fill="rgba(201,168,76,.06)"/>
+          <defs>
+            <linearGradient id="boxGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C9A84C" stop-opacity=".08"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+            <linearGradient id="lidGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#C9A84C" stop-opacity=".15"/><stop offset="100%" stop-color="transparent"/></linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+    <div class="gifts-content sr">
+      <span class="sec-label ar-t show">هدايا فاخرة</span>
+      <span class="sec-label en-t">Luxury Gifts</span>
+      <h2 class="sec-title">
+        <span class="ar-t show">أهدِ رائحة لا تُنسى<br><em>مجموعات هدايا Almas</em></span>
+        <span class="en-t">Gift an Unforgettable Scent<br><em>Almas Gift Collections</em></span>
+      </h2>
+      <div class="sec-rule"></div>
+      <p class="ar-t show">مجموعات هدايا مصممة بعناية للمناسبات الخاصة — رمضان، العيد، الأعراس، وكل لحظة تستحق التميز. تغليف فاخر أسود وذهبي مع بطاقة شخصية.</p>
+      <p class="en-t">Carefully curated gift collections for special occasions — Ramadan, Eid, weddings, and every moment worth commemorating. Luxury black and gold packaging with a personal card.</p>
+      <ul class="gift-list">
+        <li class="ar-t show">صندوق الماس الكلاسيكي — بخور + عطر + مسك + عود<span>520 QAR</span></li>
+        <li class="en-t">Almas Classic Gift Box — Bakhoor + EDP + Musk + Oud<span>520 QAR</span></li>
+        <li class="ar-t show">صندوق الدخون الفاخر — مجموعة البخور الملكية<span>580 QAR</span></li>
+        <li class="en-t">Almas Dkhoun Gift Box — Royal Incense Collection<span>580 QAR</span></li>
+        <li class="ar-t show">صندوق الماس المميز الكبير — طلبات خاصة<span>حسب الطلب</span></li>
+        <li class="en-t">Almas Premium Gift Box Large — Custom Orders<span>On Request</span></li>
+      </ul>
+      <a href="https://wa.me/97460082223?text=أريد طلب هدية من Almas" class="btn-primary ar-t show" target="_blank">اطلب هديتك الآن</a>
+      <a href="https://wa.me/97460082223?text=I want to order an Almas gift box" class="btn-primary en-t" target="_blank">Order Your Gift Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec">
+  <span class="sec-label ar-t show">آراء عملائنا</span>
+  <span class="sec-label en-t">Client Reviews</span>
+  <h2 class="sec-title sr"><span class="ar-t show">يقولون عن الماس</span><span class="en-t">What They Say About Almas</span></h2>
+  <div class="testi-grid">
+    <div class="testi-card sr sr-delay-1">
+      <span class="testi-stars">★★★★★</span>
+      <p class="testi-text ar-t show">عطر زبارة أحسن شيء اشتريته — ثبات لا يصدق وارتباط حقيقي بهويتي القطرية. أنصح به كل من يريد عطراً مميزاً يحكي قصة.</p>
+      <p class="testi-text en-t">Zubara is the best purchase I've made — incredible longevity and genuinely connected to Qatari identity. I recommend it to everyone seeking a meaningful fragrance.</p>
+      <span class="testi-name">أحمد الخليفي</span>
+      <span class="testi-loc">الدوحة، قطر</span>
+    </div>
+    <div class="testi-card sr sr-delay-2">
+      <span class="testi-stars">★★★★★</span>
+      <p class="testi-text ar-t show">اشتريت صندوق الهدايا الكلاسيكي في رمضان — التغليف فاخر جداً وكل عطر مختلف ومميز. المستلم كان سعيداً جداً وطلب منه مرة ثانية.</p>
+      <p class="testi-text en-t">Ordered the Classic Gift Box for Ramadan — the packaging is incredibly luxurious and every fragrance is unique. The recipient was delighted and ordered again.</p>
+      <span class="testi-name">فاطمة الشمري</span>
+      <span class="testi-loc">قطر</span>
+    </div>
+    <div class="testi-card sr sr-delay-3">
+      <span class="testi-stars">★★★★★</span>
+      <p class="testi-text ar-t show">Musk Al Amiri رائحة ملكية حقيقية. استخدمته في حفل زفافنا وكل الضيوف سألوا عنه. جودة استثنائية ومستوى خليجي أصيل.</p>
+      <p class="testi-text en-t">Musk Al Amiri has a truly royal scent. Used it at our wedding and every guest asked about it. Exceptional quality, genuine Gulf luxury.</p>
+      <span class="testi-name">خالد المنصوري</span>
+      <span class="testi-loc">الدوحة، قطر</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div id="contact" class="cta-sec">
+  <h2 class="cta-title ar-t show">اطلب الآن عبر واتساب</h2>
+  <h2 class="cta-title en-t">Order Now via WhatsApp</h2>
+  <p class="cta-sub ar-t show">فريقنا جاهز الآن لمساعدتك في اختيار العطر المثالي — توصيل لجميع أنحاء قطر خلال 24 ساعة</p>
+  <p class="cta-sub en-t">Our team is ready to help you choose the perfect fragrance — delivery across all of Qatar within 24 hours</p>
+  <a href="https://wa.me/97460082223" class="btn-dark" target="_blank">
+    <span class="ar-t show">💬 ابدأ المحادثة الآن</span>
+    <span class="en-t">💬 Start Conversation Now</span>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand-name">ALMAS</div>
+      <span class="foot-brand-ar ar-t show">عطور الماس — الدوحة، قطر</span>
+      <span class="foot-brand-ar en-t">Premium Arabian Perfumes — Doha, Qatar</span>
+      <p class="foot-desc ar-t show">عطور عربية فاخرة مستوحاة من إرث قطر العريق — حيث الأصالة تلتقي بالرقي في كل زجاجة.</p>
+      <p class="foot-desc en-t">Luxury Arabian perfumes inspired by Qatar's rich heritage — where authenticity meets refinement in every bottle.</p>
+    </div>
+    <div class="foot-col">
+      <h4 class="ar-t show">المجموعة</h4><h4 class="en-t">Collection</h4>
+      <ul>
+        <li><a href="#collection"><span class="ar-t show">Gold EDP</span><span class="en-t">Gold EDP</span></a></li>
+        <li><a href="#collection"><span class="ar-t show">Zubara EDP</span><span class="en-t">Zubara EDP</span></a></li>
+        <li><a href="#collection"><span class="ar-t show">Musk Al Amiri</span><span class="en-t">Musk Al Amiri</span></a></li>
+        <li><a href="#collection"><span class="ar-t show">البخور والهدايا</span><span class="en-t">Bakhoor & Gifts</span></a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4 class="ar-t show">تواصل</h4><h4 class="en-t">Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/97460082223">+974 6008 2223</a></li>
+        <li><a href="https://almas-perfume.com" target="_blank">almas-perfume.com</a></li>
+        <li><a href="#about"><span class="ar-t show">قصتنا</span><span class="en-t">Our Story</span></a></li>
+        <li><a href="#gifts"><span class="ar-t show">الهدايا</span><span class="en-t">Gifts</span></a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h4 class="ar-t show">الدوحة · قطر</h4><h4 class="en-t">Doha · Qatar</h4>
+      <ul>
+        <li><a href="#"><span class="ar-t show">شارع السدر، الشارع 160</span><span class="en-t">Al Sidr St, Street 160</span></a></li>
+        <li><a href="#"><span class="ar-t show">يومياً 9ص – 10م</span><span class="en-t">Daily 9am – 10pm</span></a></li>
+        <li><a href="https://wa.me/97460082223"><span class="ar-t show">واتساب متاح دائماً</span><span class="en-t">WhatsApp always open</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <p class="foot-copy ar-t show">© 2026 Almas Perfumes — جميع الحقوق محفوظة</p>
+    <p class="foot-copy en-t">© 2026 Almas Perfumes — All Rights Reserved</p>
+    <div class="foot-social">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://wa.me/97460082223" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── GRAIN ──
+const gc=document.getElementById('grainCanvas');
+const gctx=gc.getContext('2d');
+function resizeGrain(){gc.width=window.innerWidth;gc.height=window.innerHeight}
+function drawGrain(){
+  const id=gctx.createImageData(gc.width,gc.height);
+  const d=id.data;
+  for(let i=0;i<d.length;i+=4){
+    const v=Math.random()*255|0;
+    d[i]=d[i+1]=d[i+2]=v;d[i+3]=18;
+  }
+  gctx.putImageData(id,0,0);
+}
+resizeGrain();setInterval(drawGrain,80);window.addEventListener('resize',resizeGrain);
+
+// ── CURSOR ──
+const cur=document.getElementById('cur');
+const ring=document.getElementById('curRing');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';
+});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('expand'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('expand'));
+});
+
+// ── PARTICLES ──
+const pc=document.getElementById('particles');
+for(let i=0;i<24;i++){
+  const p=document.createElement('div');
+  p.className='particle';
+  p.style.cssText=`left:${Math.random()*100}%;bottom:${Math.random()*30}%;--pt:${6+Math.random()*12}s;animation-delay:${Math.random()*12}s;width:${1+Math.random()*2}px;height:${1+Math.random()*2}px`;
+  pc.appendChild(p);
+}
+
+// ── SCROLL REVEAL ──
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.sr').forEach(el=>obs.observe(el));
+
+// ── LANG TOGGLE ──
+function toggleLang(){
+  const b=document.body,btn=document.getElementById('langBtn');
+  const isAR=!b.classList.contains('en');
+  b.classList.toggle('en');
+  b.setAttribute('dir',isAR?'ltr':'rtl');
+  b.setAttribute('lang',isAR?'en':'ar');
+  btn.textContent=isAR?'عر':'EN';
+  document.querySelectorAll('.ar-t,.en-t').forEach(el=>{
+    el.classList.remove('show');
+  });
+  if(isAR){
+    document.querySelectorAll('.en-t').forEach(el=>el.classList.add('show'));
+  } else {
+    document.querySelectorAll('.ar-t').forEach(el=>el.classList.add('show'));
+  }
+}
+
+// ── SMOOTH NAV ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
